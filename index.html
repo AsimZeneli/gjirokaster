@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gjirokastra — Qyteti i Gurëve</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #2c2416;
+    --amber: #c9883a;
+    --gold: #e8c56a;
+    --cream: #f5ede0;
+    --warm-white: #fdf8f1;
+    --rust: #8b3a1e;
+    --moss: #4a5e3a;
+    --shadow: rgba(20,14,6,0.65);
+    --text: #1e170d;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'EB Garamond', serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── LANGUAGE TOGGLE ─── */
+  #lang-toggle {
+    position: fixed;
+    top: 1.4rem;
+    right: 1.8rem;
+    z-index: 1000;
+    display: flex;
+    gap: 0;
+    border: 1.5px solid var(--amber);
+    border-radius: 3px;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+  }
+  .lang-btn {
+    padding: 0.38rem 0.8rem;
+    background: transparent;
+    color: var(--amber);
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: uppercase;
+  }
+  .lang-btn.active {
+    background: var(--amber);
+    color: var(--stone);
+    font-weight: 600;
+  }
+  .lang-btn:hover:not(.active) { background: rgba(201,136,58,0.12); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    background: var(--stone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(139,58,30,0.35) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 25%, rgba(201,136,58,0.2) 0%, transparent 50%),
+      linear-gradient(160deg, #1a1108 0%, #2c2416 45%, #3d3020 100%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%),
+      repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 28px 28px;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.35em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,237,224,0.72);
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.75s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--amber), transparent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fadeIn 1s 1s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(245,237,224,0.5);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeIn 1.5s 1.5s forwards;
+    opacity: 0;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+    animation: scrollPulse 2s 2s infinite;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(44,36,22,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,136,58,0.25);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .nav-link {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.7);
+    text-decoration: none;
+    padding: 1.1rem 1rem;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-link:hover {
+    color: var(--gold);
+    border-bottom-color: var(--amber);
+  }
+
+  /* ─── INTRO SECTION ─── */
+  #intro {
+    background: var(--warm-white);
+    padding: 6rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .intro-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-text h2 span { color: var(--rust); font-style: italic; }
+
+  .intro-text p {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: #4a3d2a;
+    margin-bottom: 1rem;
+  }
+
+  .intro-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: var(--stone);
+    border-radius: 2px;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+    border: 1px solid rgba(201,136,58,0.2);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.6);
+    margin-top: 0.4rem;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+  }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--stone);
+    line-height: 1.1;
+  }
+
+  .section-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--amber);
+    margin: 1.5rem auto 0;
+  }
+
+  /* ─── ATTRACTIONS GRID ─── */
+  #attractions {
+    background: #f0e8d8;
+    padding-bottom: 5rem;
+  }
+
+  .attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2px;
+  }
+
+  .attraction-card {
+    position: relative;
+    background: var(--stone);
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 4/5;
+    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  .attraction-card:hover { z-index: 2; transform: scale(1.02); }
+
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  .attraction-card:hover .card-bg { transform: scale(1.08); }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(20,12,4,0.92) 0%,
+      rgba(20,12,4,0.4) 45%,
+      rgba(20,12,4,0.1) 100%
+    );
+  }
+
+  .card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+  }
+
+  .card-category {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-desc {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(245,237,224,0.75);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.4s;
+    opacity: 0;
+  }
+
+  .attraction-card:hover .card-desc {
+    max-height: 200px;
+    opacity: 1;
+  }
+
+  .card-arrow {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--amber);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+    opacity: 0;
+  }
+
+  .attraction-card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(5px);
+  }
+
+  /* Card backgrounds as gradients + SVG patterns (no images) */
+  .card-kasteli .card-bg {
+    background: linear-gradient(135deg, #3d2810 0%, #6b4420 30%, #1a0f05 100%);
+  }
+  .card-kasteli .card-bg::after {
+    content: '🏰';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    font-size: 7rem;
+    opacity: 0.18;
+    filter: grayscale(1) sepia(0.5);
+  }
+  .card-bazar .card-bg {
+    background: linear-gradient(135deg, #2a1f0e 0%, #5c4425 30%, #1f1508 100%);
+  }
+  .card-bazar .card-bg::after {
+    content: '🏪';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    font-size: 7rem;
+    opacity: 0.15;
+    filter: grayscale(1);
+  }
+  .card-shtepizotit .card-bg {
+    background: linear-gradient(135deg, #1e2a18 0%, #3d5530 30%, #111a0c 100%);
+  }
+  .card-shtepizotit .card-bg::after {
+    content: '🏡';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    font-size: 7rem;
+    opacity: 0.15;
+    filter: grayscale(1) sepia(0.4);
+  }
+  .card-avlona .card-bg {
+    background: linear-gradient(135deg, #1a1e2a 0%, #2d3550 30%, #0d1020 100%);
+  }
+  .card-avlona .card-bg::after {
+    content: '🕌';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    font-size: 7rem;
+    opacity: 0.15;
+    filter: grayscale(1);
+  }
+  .card-xhamia .card-bg {
+    background: linear-gradient(135deg, #221a2a 0%, #4a3558 30%, #160d1e 100%);
+  }
+  .card-xhamia .card-bg::after {
+    content: '☪️';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    font-size: 7rem;
+    opacity: 0.13;
+    filter: grayscale(1);
+  }
+  .card-teqeja .card-bg {
+    background: linear-gradient(135deg, #2a1a10 0%, #583525 30%, #1c0e08 100%);
+  }
+  .card-teqeja .card-bg::after {
+    content: '⛩️';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    font-size: 7rem;
+    opacity: 0.15;
+    filter: grayscale(1) sepia(0.5);
+  }
+
+  /* ─── DETAIL PANELS ─── */
+  #details {
+    background: var(--warm-white);
+    padding: 0;
+  }
+
+  .detail-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+    border-bottom: 1px solid rgba(44,36,22,0.1);
+  }
+
+  .detail-panel:nth-child(even) { direction: rtl; }
+  .detail-panel:nth-child(even) > * { direction: ltr; }
+
+  .detail-visual {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .detail-visual-inner {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  .detail-panel:hover .detail-visual-inner { transform: scale(1.04); }
+
+  .visual-kasteli { background: linear-gradient(145deg, #4a3018 0%, #7a5028 50%, #2a1808 100%); }
+  .visual-bazar   { background: linear-gradient(145deg, #3a2a14 0%, #6a4a24 50%, #1e1508 100%); }
+  .visual-ishem   { background: linear-gradient(145deg, #1e2e18 0%, #3a5530 50%, #0e1a08 100%); }
+  .visual-muzeu   { background: linear-gradient(145deg, #1a2030 0%, #304060 50%, #0e1420 100%); }
+
+  .visual-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10rem;
+    opacity: 0.15;
+    filter: grayscale(1);
+    pointer-events: none;
+  }
+
+  .detail-text {
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--warm-white);
+  }
+
+  .detail-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(201,136,58,0.12);
+    line-height: 1;
+    margin-bottom: -1.5rem;
+    letter-spacing: -0.04em;
+  }
+
+  .detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    color: var(--stone);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .detail-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-desc {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #4a3d2a;
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    border-radius: 2px;
+  }
+
+  /* ─── MAP SECTION ─── */
+  #harta {
+    background: var(--stone);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  #harta .section-title { color: var(--cream); }
+  #harta .section-label { color: var(--amber); }
+
+  .map-container {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    border: 1px solid rgba(201,136,58,0.3);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+  }
+
+  .map-container iframe {
+    width: 100%;
+    height: 450px;
+    display: block;
+    filter: sepia(0.3) contrast(1.1);
+  }
+
+  /* ─── INFO SECTION ─── */
+  #info {
+    background: #f0e8d8;
+    padding: 5rem 2rem;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+  }
+
+  .info-card {
+    background: var(--warm-white);
+    padding: 2.5rem;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .info-card:hover {
+    border-top-color: var(--amber);
+    transform: translateY(-3px);
+  }
+
+  .info-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--stone);
+    margin-bottom: 0.8rem;
+  }
+
+  .info-card p {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: #5a4d3a;
+  }
+
+  /* ─── QUOTE ─── */
+  #quote-section {
+    background: var(--rust);
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: var(--cream);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  cite {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.65);
+    margin-top: 1.5rem;
+    font-style: normal;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1a1208;
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,136,58,0.2);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-logo span { color: var(--gold); font-style: italic; }
+
+  .footer-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.4);
+    margin-bottom: 2rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--amber); }
+
+  .footer-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(201,136,58,0.3);
+    margin: 2rem auto;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(245,237,224,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 0.4; transform: scaleY(1); }
+    50%      { opacity: 1;   transform: scaleY(1.2); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    #intro { grid-template-columns: 1fr; gap: 3rem; }
+    .detail-panel { grid-template-columns: 1fr; min-height: auto; }
+    .detail-panel:nth-child(even) { direction: ltr; }
+    .detail-visual { height: 260px; }
+    .detail-text { padding: 2.5rem 1.5rem; }
+    .attractions-grid { grid-template-columns: 1fr; }
+    nav { gap: 0; }
+    .nav-link { padding: 1rem 0.6rem; font-size: 0.68rem; }
+  }
+
+  /* ─── LANGUAGE CONTENT ─── */
+  [data-sq], [data-en] { transition: opacity 0.25s; }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- Language Toggle -->
+<div id="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('sq')">SQ</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">
+      <span data-sq>Trashëgimia Botërore UNESCO</span>
+      <span data-en class="hide">UNESCO World Heritage Site</span>
+    </p>
+    <h1 class="hero-title">
+      Gjiro<em>kastra</em>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">
+      <span data-sq>Qyteti i Gurëve — Shprehje e Gjallë e Historisë Shqiptare</span>
+      <span data-en class="hide">City of Stone — A Living Expression of Albanian History</span>
+    </p>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-sq>Zbulo</span>
+    <span data-en class="hide">Explore</span>
+  </div>
+</section>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a class="nav-link" href="#intro">
+    <span data-sq>Rreth</span><span data-en class="hide">About</span>
+  </a>
+  <a class="nav-link" href="#attractions">
+    <span data-sq>Atraksionet</span><span data-en class="hide">Attractions</span>
+  </a>
+  <a class="nav-link" href="#details">
+    <span data-sq>Detajet</span><span data-en class="hide">Details</span>
+  </a>
+  <a class="nav-link" href="#harta">
+    <span data-sq>Harta</span><span data-en class="hide">Map</span>
+  </a>
+  <a class="nav-link" href="#info">
+    <span data-sq>Informacione</span><span data-en class="hide">Info</span>
+  </a>
+</nav>
+
+<!-- ═══ INTRO ═══ -->
+<section id="intro">
+  <div class="intro-text reveal">
+    <h2>
+      <span data-sq>Një Qytet i <span style="color:var(--rust);font-style:italic">Shkruar në Gurë</span></span>
+      <span data-en class="hide">A City <span style="color:var(--rust);font-style:italic">Written in Stone</span></span>
+    </h2>
+    <p data-sq>Gjirokastra, e njohur si "Qyteti i Gurëve", është një nga qytetet më të bukura dhe më të ruajtura të Shqipërisë. E ngritur mbi shpatin e malit Gjere, ajo dominon luginën e Drinos me kalanë e saj madhështore dhe shtëpitë karakteristike me çati të mbuluara me guri.</p>
+    <p data-en class="hide">Gjirokastër, known as the "City of Stone", is one of Albania's most beautiful and best-preserved cities. Perched on the slopes of Mount Gjere, it dominates the Drino Valley with its magnificent castle and distinctive stone-roofed houses.</p>
+    <p data-sq>Shpallur Trashëgimi Botërore nga UNESCO në vitin 2005, Gjirokastra është jo vetëm një monument arkitekturor, por edhe vendlindja e shkrimtarit të madh Ismail Kadare dhe e Enver Hoxhës, ish-kryetarit të shtetit shqiptar.</p>
+    <p data-en class="hide">Declared a UNESCO World Heritage Site in 2005, Gjirokastër is not only an architectural monument, but also the birthplace of renowned writer Ismail Kadare and Enver Hoxha, the former Albanian head of state.</p>
+  </div>
+  <div class="intro-stats reveal">
+    <div class="stat-item">
+      <div class="stat-num">2005</div>
+      <div class="stat-label">
+        <span data-sq>UNESCO</span>
+        <span data-en class="hide">UNESCO</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">600+</div>
+      <div class="stat-label">
+        <span data-sq>Vjet Histori</span>
+        <span data-en class="hide">Years of History</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">~30k</div>
+      <div class="stat-label">
+        <span data-sq>Banorë</span>
+        <span data-en class="hide">Inhabitants</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">333m</div>
+      <div class="stat-label">
+        <span data-sq>Lartësia</span>
+        <span data-en class="hide">Altitude</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ATTRACTIONS GRID ═══ -->
+<section id="attractions">
+  <div class="section-header reveal">
+    <span class="section-label">
+      <span data-sq>Zbulo</span><span data-en class="hide">Discover</span>
+    </span>
+    <h2 class="section-title">
+      <span data-sq>Atraksionet Kryesore</span>
+      <span data-en class="hide">Main Attractions</span>
+    </h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="attractions-grid">
+
+    <div class="attraction-card card-kasteli reveal">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <p class="card-category">
+          <span data-sq>Kala Historike</span><span data-en class="hide">Historic Fortress</span>
+        </p>
+        <h3 class="card-title">
+          <span data-sq>Kalaja e Gjirokastrës</span>
+          <span data-en class="hide">Gjirokastër Castle</span>
+        </h3>
+        <p class="card-desc">
+          <span data-sq>Njëra nga kalatë më të mëdha në Ballkan, e ngritur mbi të gjithë qytetin. Brenda saj ndodhet Muzeu Kombëtar i Armëve dhe avioni amerikan nga koha e Luftës së Ftohtë.</span>
+          <span data-en class="hide">One of the largest fortresses in the Balkans, towering over the entire city. It houses the National Arms Museum and a Cold War-era American aircraft.</span>
+        </p>
+        <span class="card-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="attraction-card card-bazar reveal">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <p class="card-category">
+          <span data-sq>Trashëgimi Kulturore</span><span data-en class="hide">Cultural Heritage</span>
+        </p>
+        <h3 class="card-title">
+          <span data-sq>Pazari i Vjetër</span>
+          <span data-en class="hide">Old Bazaar</span>
+        </h3>
+        <p class="card-desc">
+          <span data-sq>Zemra e qytetit të vjetër, me dyqane të vjetra, kafene tradicionale dhe rrugë kalldrëm me gurë. Një udhëtim në kohë nëpër arkitekturën osmane.</span>
+          <span data-en class="hide">The heart of the old city, with ancient shops, traditional cafes and cobblestone streets. A journey back in time through Ottoman architecture.</span>
+        </p>
+        <span class="card-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="attraction-card card-shtepizotit reveal">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <p class="card-category">
+          <span data-sq>Shtëpi Muze</span><span data-en class="hide">House Museum</span>
+        </p>
+        <h3 class="card-title">
+          <span data-sq>Shtëpia e Zekate</span>
+          <span data-en class="hide">Zekate House</span>
+        </h3>
+        <p class="card-desc">
+          <span data-sq>Shembull i shquar i arkitekturës tipike të Gjirokastrës, e ndërtuar në shekullin XVIII. Ruhet në gjendje të shkëlqyer dhe ofron pamje mahnitëse të qytetit.</span>
+          <span data-en class="hide">A prime example of typical Gjirokastër architecture, built in the 18th century. Excellently preserved and offers breathtaking views of the city.</span>
+        </p>
+        <span class="card-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="attraction-card card-avlona reveal">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <p class="card-category">
+          <span data-sq>Muze Kombëtar</span><span data-en class="hide">National Museum</span>
+        </p>
+        <h3 class="card-title">
+          <span data-sq>Muzeu Etnografik</span>
+          <span data-en class="hide">Ethnographic Museum</span>
+        </h3>
+        <p class="card-desc">
+          <span data-sq>I vendosur në shtëpinë e vendlindjes së Enver Hoxhës, muzeu tregon jetën dhe zakonet e familjeve të pasura të Gjirokastrës në shekullin XIX.</span>
+          <span data-en class="hide">Located in Enver Hoxha's birthplace, the museum showcases the life and customs of wealthy Gjirokastër families in the 19th century.</span>
+        </p>
+        <span class="card-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="attraction-card card-xhamia reveal">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <p class="card-category">
+          <span data-sq>Objekt Fetar</span><span data-en class="hide">Religious Site</span>
+        </p>
+        <h3 class="card-title">
+          <span data-sq>Xhamia e Pazarit</span>
+          <span data-en class="hide">Bazaar Mosque</span>
+        </h3>
+        <p class="card-desc">
+          <span data-sq>Një nga xhamitë më të vjetra të Gjirokastrës, e ndërtuar në periudhën osmane. Minareja e saj e bukur ngrihet mbi çatitë e gurta të qytetit.</span>
+          <span data-en class="hide">One of Gjirokastër's oldest mosques, built during the Ottoman period. Its beautiful minaret rises above the stone rooftops of the city.</span>
+        </p>
+        <span class="card-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="attraction-card card-teqeja reveal">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <p class="card-category">
+          <span data-sq>Trashëgimi Fetare</span><span data-en class="hide">Religious Heritage</span>
+        </p>
+        <h3 class="card-title">
+          <span data-sq>Teqeja Bektashiane</span>
+          <span data-en class="hide">Bektashi Tekke</span>
+        </h3>
+        <p class="card-desc">
+          <span data-sq>Qendra shpirtërore e rendit bektashian në zonë. Një vend qetësie dhe reflektimi, i rrethuar nga kopshte të qeta dhe arkitekturë elegante.</span>
+          <span data-en class="hide">The spiritual center of the Bektashi order in the region. A place of tranquility and reflection, surrounded by serene gardens and elegant architecture.</span>
+        </p>
+        <span class="card-arrow">→</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ DETAIL PANELS ═══ -->
+<section id="details">
+
+  <div class="detail-panel reveal">
+    <div class="detail-visual">
+      <div class="detail-visual-inner visual-kasteli">
+        <span class="visual-icon">🏰</span>
+      </div>
+    </div>
+    <div class="detail-text">
+      <div class="detail-num">01</div>
+      <h3 class="detail-title">
+        <span data-sq>Kalaja e Gjirokastrës</span>
+        <span data-en class="hide">Gjirokastër Castle</span>
+      </h3>
+      <p class="detail-subtitle">
+        <span data-sq>Shekulli XIII — Fortifikim Mesjetar</span>
+        <span data-en class="hide">13th Century — Medieval Fortification</span>
+      </p>
+      <p class="detail-desc">
+        <span data-sq>Kalaja e Gjirokastrës është monumenti më dominant i qytetit dhe njëra nga kalatë më të mëdha në Ballkan. E ndërtuar fillimisht në shekullin XIII dhe e zgjeruar gjatë sundimit osman, ajo ka parë beteja, pushtues dhe ngjarje historike me peshë. Sot strehon Muzeun Kombëtar të Armëve me koleksione nga periudha ilire deri në shekullin XX, si dhe një avion luftarak amerikan U-2 nga Lufta e Ftohtë. Festivali Kombëtar i Folklorit që mbahet çdo 5 vjet ka Kalanë si skenën e tij madhështore.</span>
+        <span data-en class="hide">Gjirokastër Castle is the city's most dominant monument and one of the largest fortresses in the Balkans. Initially built in the 13th century and expanded during Ottoman rule, it has witnessed battles, conquerors and weighty historical events. Today it houses the National Arms Museum with collections from the Illyrian period through the 20th century, as well as an American U-2 military aircraft from the Cold War. The National Folk Festival held every 5 years uses the Castle as its magnificent stage.</span>
+      </p>
+      <div class="detail-tags">
+        <span class="tag"><span data-sq>Muze</span><span data-en class="hide">Museum</span></span>
+        <span class="tag"><span data-sq>Pamje Panoramike</span><span data-en class="hide">Panoramic View</span></span>
+        <span class="tag">UNESCO</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-panel reveal">
+    <div class="detail-visual">
+      <div class="detail-visual-inner visual-bazar">
+        <span class="visual-icon">🏘️</span>
+      </div>
+    </div>
+    <div class="detail-text">
+      <div class="detail-num">02</div>
+      <h3 class="detail-title">
+        <span data-sq>Pazari i Vjetër & Rrugët Kalldrëm</span>
+        <span data-en class="hide">Old Bazaar & Cobblestone Streets</span>
+      </h3>
+      <p class="detail-subtitle">
+        <span data-sq>Periudha Osmane — Qendër Historike</span>
+        <span data-en class="hide">Ottoman Period — Historic Center</span>
+      </p>
+      <p class="detail-desc">
+        <span data-sq>Pazari i Vjetër i Gjirokastrës është zemra e qytetit historik, një labirint rrugicash me gurë ku koha duket se ka ndaluar. Dyqanet e zanatelinjve, argjendarëve dhe artizanëve ofrojnë punime tradicionale shqiptare si filigranin, qilimat dhe stofish. Kafenetë e vjetra me tavolina druri lejojnë vizitorët të shijojnë kafenë turke dhe të soditin arkitekturën osmane që i rrethon.</span>
+        <span data-en class="hide">Gjirokastër's Old Bazaar is the heart of the historic city, a labyrinth of stone-paved alleys where time seems to have stopped. Craftsmen, silversmiths and artisans' shops offer traditional Albanian crafts such as filigree, carpets and brocade. Old cafes with wooden tables allow visitors to enjoy Turkish coffee while gazing at the surrounding Ottoman architecture.</span>
+      </p>
+      <div class="detail-tags">
+        <span class="tag"><span data-sq>Argjendari</span><span data-en class="hide">Silverwork</span></span>
+        <span class="tag"><span data-sq>Gastronomia</span><span data-en class="hide">Gastronomy</span></span>
+        <span class="tag"><span data-sq>Artizanat</span><span data-en class="hide">Crafts</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-panel reveal">
+    <div class="detail-visual">
+      <div class="detail-visual-inner visual-ishem">
+        <span class="visual-icon">🏡</span>
+      </div>
+    </div>
+    <div class="detail-text">
+      <div class="detail-num">03</div>
+      <h3 class="detail-title">
+        <span data-sq>Shtëpitë Guri Osmane</span>
+        <span data-en class="hide">Ottoman Stone Houses</span>
+      </h3>
+      <p class="detail-subtitle">
+        <span data-sq>Shekulli XVII–XIX — Arkitekturë Unike</span>
+        <span data-en class="hide">17th–19th Century — Unique Architecture</span>
+      </p>
+      <p class="detail-desc">
+        <span data-sq>Gjirokastra është e famshme për shtëpitë e saj karakteristike me çati të mbuluara me pllaka guri gri dhe kulla mbrojtjeje. Këto ndërtime masive me mure të trasha dhe dritare të veçanta dydishë reflektojnë jetën e familjes shqiptare të periudhës osmane. Shtëpia e Zekate, shtëpia e Skëndulajt dhe shumë të tjera janë kthyer në muze, duke ofruar pamje autentike të interiereve origjinale me mobilje, enë shtëpiake dhe veshje tradicionale.</span>
+        <span data-en class="hide">Gjirokastër is famous for its distinctive houses with grey stone-slab roofs and defensive towers. These massive structures with thick walls and unique bay windows reflect the life of the Albanian family during the Ottoman period. The Zekate house, the Skëndulaj house and many others have been converted into museums, offering authentic glimpses of original interiors with furniture, household items and traditional clothing.</span>
+      </p>
+      <div class="detail-tags">
+        <span class="tag"><span data-sq>Arkitekturë</span><span data-en class="hide">Architecture</span></span>
+        <span class="tag"><span data-sq>Shtëpi-Muze</span><span data-en class="hide">House-Museum</span></span>
+        <span class="tag">UNESCO</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-panel reveal">
+    <div class="detail-visual">
+      <div class="detail-visual-inner visual-muzeu">
+        <span class="visual-icon">🎭</span>
+      </div>
+    </div>
+    <div class="detail-text">
+      <div class="detail-num">04</div>
+      <h3 class="detail-title">
+        <span data-sq>Festivali Kombëtar i Folklorit</span>
+        <span data-en class="hide">National Folk Festival</span>
+      </h3>
+      <p class="detail-subtitle">
+        <span data-sq>Çdo 5 Vjet — Ngjarje Kulturore</span>
+        <span data-en class="hide">Every 5 Years — Cultural Event</span>
+      </p>
+      <p class="detail-desc">
+        <span data-sq>Festivali Kombëtar i Folklorit i Gjirokastrës është një nga ngjarjet kulturore më të rëndësishme të Shqipërisë. Grupi i parë u mbajt në vitin 1968 dhe sot mbledh grupe folklorike nga e gjithë Shqipëria dhe diaspora shqiptare për të shfaqur vallet, këngët iso-polifonike — të shpallura Trashëgimi e Patrupëzuar nga UNESCO — dhe kostumet tradicionale. Kalaja e Gjirokastrës shndërrohet në skenë madhështore nën ylberët e ngjyrave të kostumeve kombëtare.</span>
+        <span data-en class="hide">The Gjirokastër National Folk Festival is one of Albania's most important cultural events. The first edition was held in 1968 and today brings together folk groups from across Albania and the Albanian diaspora to showcase dances, iso-polyphonic songs — declared Intangible Heritage by UNESCO — and traditional costumes. Gjirokastër Castle transforms into a magnificent stage under the rainbow of national costume colors.</span>
+      </p>
+      <div class="detail-tags">
+        <span class="tag"><span data-sq>Folklor</span><span data-en class="hide">Folklore</span></span>
+        <span class="tag"><span data-sq>Muzikë</span><span data-en class="hide">Music</span></span>
+        <span class="tag">ISO-Polyphony</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══ QUOTE ═══ -->
+<section id="quote-section">
+  <blockquote>
+    <span data-sq>"Gjirokastra është qyteti im. Ai është shtëpia, origjina, fillimi. Gurët e tij flasin me zë të lashtë."</span>
+    <span data-en class="hide">"Gjirokastër is my city. It is home, origin, beginning. Its stones speak with an ancient voice."</span>
+    <cite>— Ismail Kadare</cite>
+  </blockquote>
+</section>
+
+<!-- ═══ HARTA ═══ -->
+<section id="harta">
+  <div class="section-header reveal">
+    <span class="section-label">
+      <span data-sq>Orientohuni</span><span data-en class="hide">Find Your Way</span>
+    </span>
+    <h2 class="section-title" style="color:var(--cream)">
+      <span data-sq>Harta e Gjirokastrës</span>
+      <span data-en class="hide">Map of Gjirokastër</span>
+    </h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="map-container reveal">
+    <iframe
+      src="https://www.openstreetmap.org/export/embed.html?bbox=20.120%2C40.050%2C20.200%2C40.090&layer=mapnik&marker=40.0758%2C20.1390"
+      allowfullscreen
+      loading="lazy"
+      title="Harta e Gjirokastrës">
+    </iframe>
+  </div>
+</section>
+
+<!-- ═══ INFO PRAKTIKE ═══ -->
+<section id="info">
+  <div class="section-header reveal">
+    <span class="section-label">
+      <span data-sq>Para se të Vizitoni</span><span data-en class="hide">Before You Visit</span>
+    </span>
+    <h2 class="section-title">
+      <span data-sq>Informacione Praktike</span>
+      <span data-en class="hide">Practical Information</span>
+    </h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card reveal">
+      <span class="info-icon">✈️</span>
+      <h3><span data-sq>Si të Arrini</span><span data-en class="hide">Getting There</span></h3>
+      <p>
+        <span data-sq>Gjirokastra ndodhet 232 km në jug të Tiranës. Aeroporti më i afërt është "Nënë Tereza" (Rinas, Tiranë). Autobusë të rregullt lidhin Tiranën, Sarandën dhe Tepelenën me Gjirokastrën.</span>
+        <span data-en class="hide">Gjirokastër is located 232 km south of Tirana. The nearest airport is "Mother Teresa" (Rinas, Tirana). Regular buses connect Tirana, Sarandë and Tepelenë with Gjirokastër.</span>
+      </p>
+    </div>
+
+    <div class="info-card reveal">
+      <span class="info-icon">🕐</span>
+      <h3><span data-sq>Oraret e Vizitave</span><span data-en class="hide">Visiting Hours</span></h3>
+      <p>
+        <span data-sq>Kalaja: E Hënë–E Diel 09:00–17:00. Muzeu Etnografik: 09:00–16:00. Pazari i Vjetër: Gjithë ditën. Çmimet: 200–500 Lekë (€2–5).</span>
+        <span data-en class="hide">Castle: Monday–Sunday 09:00–17:00. Ethnographic Museum: 09:00–16:00. Old Bazaar: All day. Prices: 200–500 Lekë (€2–5).</span>
+      </p>
+    </div>
+
+    <div class="info-card reveal">
+      <span class="info-icon">🌤️</span>
+      <h3><span data-sq>Koha Më e Mirë</span><span data-en class="hide">Best Time to Visit</span></h3>
+      <p>
+        <span data-sq>Pranvera (Prill–Qershor) dhe vjeshta (Shtator–Tetor) janë stinët ideale. Klima është mesdhetare me vera të ngrohta dhe dimra të ftohtë. Festivali i Folklorit mbahet zakonisht në Shtator.</span>
+        <span data-en class="hide">Spring (April–June) and autumn (September–October) are the ideal seasons. The climate is Mediterranean with warm summers and cold winters. The Folk Festival is usually held in September.</span>
+      </p>
+    </div>
+
+    <div class="info-card reveal">
+      <span class="info-icon">🍽️</span>
+      <h3><span data-sq>Gastronomia Lokale</span><span data-en class="hide">Local Gastronomy</span></h3>
+      <p>
+        <span data-sq>Mos humbisni: Lakror (byrek me spinaq), Tavë kosi (qingj me kos), mish qingji i pjekur në zjarr. Restarurantet tradicionale rreth Pazarit ofrojnë receta familjare me origjinë otomane.</span>
+        <span data-en class="hide">Don't miss: Lakror (spinach pastry), Tavë kosi (lamb with yogurt), open-fire roasted lamb. Traditional restaurants around the Bazaar offer family recipes of Ottoman origin.</span>
+      </p>
+    </div>
+
+    <div class="info-card reveal">
+      <span class="info-icon">🏨</span>
+      <h3><span data-sq>Akomodimi</span><span data-en class="hide">Accommodation</span></h3>
+      <p>
+        <span data-sq>Hotelet butik brenda shtëpive historike të gurta ofrojnë eksperiencë autentike. Rekomandohen: Guri i Bardhe Hotel, Stone City Hotel dhe disa guest house të vogla e të ngrohta.</span>
+        <span data-en class="hide">Boutique hotels within historic stone houses offer an authentic experience. Recommended: Guri i Bardhe Hotel, Stone City Hotel and several small, welcoming guest houses.</span>
+      </p>
+    </div>
+
+    <div class="info-card reveal">
+      <span class="info-icon">💡</span>
+      <h3><span data-sq>Këshilla Për Vizitorët</span><span data-en class="hide">Tips for Visitors</span></h3>
+      <p>
+        <span data-sq>Vishni këpucë komode — rrugët e kalldrëmta mund të jenë të pjerrëta. Valuta është Leku (ALL). Kartëmonedhat preferohen. Wi-Fi gjendet në shumicën e kafeneve dhe hoteleve.</span>
+        <span data-en class="hide">Wear comfortable shoes — cobblestone streets can be steep. Currency is the Lek (ALL). Cash is preferred. Wi-Fi is available in most cafes and hotels.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">Gjiro<span>kastra</span></div>
+  <p class="footer-sub">
+    <span data-sq>Qyteti i Gurëve · Trashëgimi Botërore UNESCO</span>
+    <span data-en class="hide">City of Stone · UNESCO World Heritage Site</span>
+  </p>
+  <div class="footer-links">
+    <a href="#hero"><span data-sq>Kreu</span><span data-en class="hide">Home</span></a>
+    <a href="#attractions"><span data-sq>Atraksionet</span><span data-en class="hide">Attractions</span></a>
+    <a href="#harta"><span data-sq>Harta</span><span data-en class="hide">Map</span></a>
+    <a href="#info"><span data-sq>Info</span><span data-en class="hide">Info</span></a>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2025 Gjirokastra Tourism · Albania</p>
+</footer>
+
+<script>
+  // ─── LANGUAGE TOGGLE ───
+  function setLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+
+    document.querySelectorAll('[data-sq]').forEach(el => {
+      el.classList.toggle('hide', lang !== 'sq');
+    });
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.classList.toggle('hide', lang !== 'en');
+    });
+
+    document.documentElement.lang = lang === 'sq' ? 'sq' : 'en';
+  }
+
+  // ─── SCROLL REVEAL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
